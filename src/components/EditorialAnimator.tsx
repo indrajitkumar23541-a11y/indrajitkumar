@@ -1,0 +1,171 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export function EditorialAnimator({ children }: { children: React.ReactNode }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced || !rootRef.current) return;
+
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    const ctx = gsap.context(() => {
+      // Only animate hero entrance if page starts near the top (never hide on #hash deep links)
+      if (window.scrollY < 160) {
+        gsap.from("[data-hero-reveal]", {
+          y: 22,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.085,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+
+        gsap.from("[data-hero-portrait]", {
+          y: 18,
+          scale: 0.975,
+          opacity: 0,
+          duration: 0.85,
+          delay: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+
+        // Subtle signature stroke draw-in below portrait
+        const sigStroke = rootRef.current?.querySelector<SVGPathElement>(
+          "[data-signature-stroke]"
+        );
+        if (sigStroke) {
+          gsap.fromTo(
+            sigStroke,
+            { strokeDashoffset: 130 },
+            {
+              strokeDashoffset: 0,
+              duration: 0.85,
+              delay: 0.48,
+              ease: "power2.inOut",
+              clearProps: "strokeDashoffset",
+            }
+          );
+        }
+      }
+
+      // Ambient slow studio spotlight breathing behind hero portrait
+      gsap.to("[data-hero-halo]", {
+        scale: 1.045,
+        opacity: 0.92,
+        duration: 5.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      // Individual editorial block reveals
+      const revealTargets = [
+        ...gsap.utils.toArray<HTMLElement>("[data-reveal]"),
+        ...gsap.utils.toArray<HTMLElement>("[data-project-visual]"),
+      ];
+
+      revealTargets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) return;
+
+        gsap.from(el, {
+          y: 22,
+          opacity: 0,
+          duration: 0.68,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 92%",
+            once: true,
+          },
+        });
+      });
+
+      // Staggered card / skill / timeline / footer column groups
+      const staggerGroups = gsap.utils.toArray<HTMLElement>(
+        "[data-stagger-group]"
+      );
+
+      staggerGroups.forEach((group) => {
+        const rect = group.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) return;
+
+        const items = group.querySelectorAll<HTMLElement>("[data-stagger-item]");
+        if (items.length === 0) return;
+
+        gsap.from(items, {
+          y: 20,
+          opacity: 0,
+          duration: 0.62,
+          stagger: 0.085,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: group,
+            start: "top 90%",
+            once: true,
+          },
+        });
+      });
+
+      // Vertical bronze timeline growth in Journey section
+      const timelineLines = gsap.utils.toArray<HTMLElement>(
+        "[data-timeline-line]"
+      );
+      timelineLines.forEach((line) => {
+        const rect = line.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) return;
+
+        gsap.from(line, {
+          scaleY: 0,
+          transformOrigin: "top center",
+          duration: 0.95,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: line,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      });
+
+      // Subtle editorial watermark drift on desktop
+      if (window.innerWidth >= 768) {
+        gsap.utils.toArray<HTMLElement>("[data-watermark]").forEach((mark) => {
+          gsap.fromTo(
+            mark,
+            { y: -14 },
+            {
+              y: 14,
+              ease: "none",
+              scrollTrigger: {
+                trigger: mark.parentElement || mark,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.1,
+              },
+            }
+          );
+        });
+      }
+
+      ScrollTrigger.refresh();
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return <div ref={rootRef}>{children}</div>;
+}
