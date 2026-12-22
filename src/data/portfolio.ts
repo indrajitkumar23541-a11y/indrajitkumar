@@ -68,6 +68,7 @@ export const SITE_CONFIG = {
   aiAvatarPath: "/images/ai-intel-avatar.webp",
   wikidataUrl: "https://www.wikidata.org/wiki/Q141880541",
   googleDevUrl: "https://g.dev/indrajitkumar",
+  discordUsername: "indrajitkumar0382",
 } as const;
 
 export const SOCIAL_LINKS: SocialLink[] = [

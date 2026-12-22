@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowUp,
   ArrowUpRight,
   Bot,
+  Check,
   Code2,
   Download,
   Github,
@@ -16,6 +18,7 @@ import {
   Twitter,
 } from "lucide-react";
 import { PROJECTS, SITE_CONFIG, SOCIAL_LINKS } from "@/data/portfolio";
+import { DiscordIcon } from "./DiscordIcon";
 
 const FOOTER_NAV = [
   { id: "hero", label: "Home" },
@@ -44,9 +47,21 @@ function renderSocialIcon(icon: (typeof FEATURED_SOCIAL_ICONS)[number]) {
 }
 
 export function Footer() {
+  const [discordCopied, setDiscordCopied] = useState(false);
+
   const socials = SOCIAL_LINKS.filter((item) =>
     (FEATURED_SOCIAL_ICONS as readonly string[]).includes(item.icon)
   );
+
+  const handleCopyDiscord = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.discordUsername);
+      setDiscordCopied(true);
+      setTimeout(() => setDiscordCopied(false), 2200);
+    } catch {
+      // Ignore clipboard restriction
+    }
+  };
 
   const handleSectionScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -245,7 +260,30 @@ export function Footer() {
                     )}
                   </a>
                 ))}
+
+                <button
+                  type="button"
+                  onClick={handleCopyDiscord}
+                  aria-label={`Copy Discord username ${SITE_CONFIG.discordUsername}`}
+                  title={
+                    discordCopied
+                      ? `Copied: ${SITE_CONFIG.discordUsername}`
+                      : `Discord: ${SITE_CONFIG.discordUsername} (Click to copy)`
+                  }
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#D6CFC5] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C] hover:text-[#D2AE85]"
+                >
+                  {discordCopied ? (
+                    <Check className="h-4 w-4 text-emerald-400" />
+                  ) : (
+                    <DiscordIcon className="h-4 w-4" />
+                  )}
+                </button>
               </div>
+              {discordCopied && (
+                <p className="mt-2 font-mono-tech text-[11px] text-emerald-400">
+                  Copied Discord: {SITE_CONFIG.discordUsername}
+                </p>
+              )}
             </div>
           </div>
         </div>

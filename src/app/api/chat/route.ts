@@ -53,6 +53,7 @@ VERIFIED DOSSIER ON INDRAJIT KUMAR:
   • Instagram: https://www.instagram.com/tech_arcane.wizard/
   • Facebook: https://www.facebook.com/profile.php?id=100067908091448
   • Wikidata: https://www.wikidata.org/wiki/Q141880541
+  • Discord Username: indrajitkumar0382
 - Availability: Actively seeking Software Engineering Internships and Entry-Level Software Engineer roles (Remote / On-site).
 - Multilingual Support: Fluent in English and Hindi/Hinglish.
 Be concise, professional, warm, and recruiter-focused. Do not fabricate metrics, certifications, or experience.`;

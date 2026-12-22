@@ -125,6 +125,7 @@ export function getFallbackMarkdownReply(queryText: string): string {
       "**Contact Information:**",
       `- **Email:** [${SITE_CONFIG.email}](mailto:${SITE_CONFIG.email})`,
       `- **Phone:** ${SITE_CONFIG.phone}`,
+      `- **Discord:** ${SITE_CONFIG.discordUsername}`,
       `- **Resume:** [Download Resume PDF](${SITE_CONFIG.resumePath})`,
       "- **Location:** Jaipur, Rajasthan, India",
     ].join("\n");

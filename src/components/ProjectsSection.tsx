@@ -1,9 +1,163 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Github, X } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/portfolio";
 import { ProjectArtwork } from "./ProjectArtwork";
+
+interface PillRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+function ProjectActionBar({
+  project,
+  onOpenCaseStudy,
+}: {
+  project: ProjectItem;
+  onOpenCaseStudy: (p: ProjectItem) => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLElement | null)[]>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [pillRect, setPillRect] = useState<PillRect | null>(null);
+
+  const measureActive = useCallback((index: number) => {
+    const el = itemRefs.current[index];
+    if (!el) return;
+    setPillRect({
+      left: el.offsetLeft,
+      top: el.offsetTop,
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+    });
+  }, []);
+
+  useEffect(() => {
+    measureActive(activeIndex);
+  }, [activeIndex, measureActive]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const update = () => measureActive(activeIndex);
+    const observer = new ResizeObserver(update);
+    observer.observe(container);
+    void document.fonts?.ready.then(update);
+
+    return () => observer.disconnect();
+  }, [activeIndex, measureActive]);
+
+  const setItemRef = (idx: number) => (node: HTMLElement | null) => {
+    itemRefs.current[idx] = node;
+  };
+
+  const getItemClass = (idx: number) => {
+    const isActive = activeIndex === idx;
+    const fallbackActive = pillRect === null && isActive ? "bg-[#D2AE85]" : "";
+    return `relative z-10 inline-flex min-h-[32px] shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[10.5px] font-semibold transition-colors duration-200 min-[1360px]:px-2.5 min-[1360px]:text-[11px] ${fallbackActive} ${
+      isActive ? "text-[#141210]" : "text-[#D6CFC5] hover:text-[#141210]"
+    }`;
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      onMouseLeave={() => setActiveIndex(0)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setActiveIndex(0);
+        }
+      }}
+      className="relative mt-3.5 flex flex-nowrap items-center justify-between gap-0.5 border-t border-white/10 pt-3 text-[10.5px]"
+    >
+      {/* Sliding bronze pill tracking cursor & keyboard focus */}
+      {pillRect && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute z-0 rounded-full bg-[#D2AE85] shadow-[0_6px_18px_-6px_rgba(210,174,133,0.55)] transition-[left,top,width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{
+            left: pillRect.left,
+            top: pillRect.top,
+            width: pillRect.width,
+            height: pillRect.height,
+          }}
+        />
+      )}
+
+      {project.liveUrl ? (
+        <>
+          <a
+            ref={setItemRef(0)}
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => setActiveIndex(0)}
+            onFocus={() => setActiveIndex(0)}
+            className={getItemClass(0)}
+          >
+            <span>{project.liveLabel || "Live Demo"}</span>
+            <ArrowUpRight className="hidden h-2.5 w-2.5 min-[1160px]:inline" />
+          </a>
+
+          <button
+            ref={setItemRef(1)}
+            type="button"
+            onClick={() => onOpenCaseStudy(project)}
+            onMouseEnter={() => setActiveIndex(1)}
+            onFocus={() => setActiveIndex(1)}
+            className={getItemClass(1)}
+          >
+            <span>Case Study</span>
+          </button>
+
+          <a
+            ref={setItemRef(2)}
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => setActiveIndex(2)}
+            onFocus={() => setActiveIndex(2)}
+            className={getItemClass(2)}
+          >
+            <Github className="hidden h-2.5 w-2.5 min-[1160px]:inline" />
+            <span>Source Code</span>
+          </a>
+        </>
+      ) : (
+        <>
+          <button
+            ref={setItemRef(0)}
+            type="button"
+            onClick={() => onOpenCaseStudy(project)}
+            onMouseEnter={() => setActiveIndex(0)}
+            onFocus={() => setActiveIndex(0)}
+            className={getItemClass(0)}
+          >
+            <span>Case Study</span>
+            <ArrowUpRight className="h-3 w-3" />
+          </button>
+
+          <a
+            ref={setItemRef(1)}
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => setActiveIndex(1)}
+            onFocus={() => setActiveIndex(1)}
+            className={getItemClass(1)}
+          >
+            <Github className="h-3 w-3" />
+            <span>Source Code</span>
+          </a>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
@@ -29,7 +183,7 @@ export function ProjectsSection() {
       id="projects"
       className="flex min-h-[calc(100dvh-4rem)] scroll-mt-16 items-center bg-[var(--dark-band)] py-6 text-[var(--dark-text)] sm:py-8 lg:py-8"
     >
-      <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-8 xl:px-14">
+      <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 xl:px-10">
         {/* Centered Editorial Header */}
         <div data-reveal className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-medium tracking-wider text-[#C49A6C]">
@@ -46,7 +200,7 @@ export function ProjectsSection() {
         {/* Single-Row 4-Column Project Showcase */}
         <div
           data-stagger-group
-          className="mt-6 grid grid-cols-1 gap-4 min-[540px]:grid-cols-2 lg:mt-7 lg:grid-cols-4 lg:gap-3.5 xl:gap-5"
+          className="mt-6 grid grid-cols-1 gap-4 min-[540px]:grid-cols-2 lg:mt-7 lg:grid-cols-4 lg:gap-3.5 xl:gap-4"
         >
           {PROJECTS.map((project) => (
             <article
@@ -70,7 +224,7 @@ export function ProjectsSection() {
               </button>
 
               {/* Clean Editorial Content */}
-              <div className="flex flex-1 flex-col justify-between p-4 lg:p-3.5 xl:p-5">
+              <div className="flex flex-1 flex-col justify-between p-3.5 lg:p-3 xl:px-3.5 xl:py-4">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-medium text-[#C49A6C]">
@@ -101,49 +255,11 @@ export function ProjectsSection() {
                   </div>
                 </div>
 
-                {/* Card Footer Actions */}
-                <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs font-medium">
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[#D2AE85] px-3 py-1.5 text-[11px] font-semibold text-[#141210] transition-colors hover:bg-[#DFC09C] xl:gap-1.5 xl:px-4 xl:text-xs"
-                    >
-                      <span>{project.liveLabel || "Live Demo"}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[#D2AE85] px-3 py-1.5 text-[11px] font-semibold text-[#141210] transition-colors hover:bg-[#DFC09C] xl:gap-1.5 xl:px-4 xl:text-xs"
-                    >
-                      <span>Case Study</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-
-                  <div className="flex items-center gap-2 xl:gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="text-[11px] font-medium text-[#A6A098] transition-colors hover:text-[#F4F0E9] xl:text-xs"
-                    >
-                      Details
-                    </button>
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.name} GitHub repository`}
-                      title="GitHub Repository"
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 text-[#D6CFC5] transition-colors hover:border-[#C49A6C] hover:text-[#D2AE85]"
-                    >
-                      <Github className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </div>
+                {/* Card Footer Actions (Sliding Cursor-Tracking Pill) */}
+                <ProjectActionBar
+                  project={project}
+                  onOpenCaseStudy={setSelectedProject}
+                />
               </div>
             </article>
           ))}

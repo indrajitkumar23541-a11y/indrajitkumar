@@ -16,6 +16,7 @@ import {
   Send,
 } from "lucide-react";
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/data/portfolio";
+import { DiscordIcon } from "./DiscordIcon";
 
 export function ContactSection() {
   const [name, setName] = useState("");
@@ -24,6 +25,7 @@ export function ContactSection() {
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [copied, setCopied] = useState(false);
+  const [discordCopied, setDiscordCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
@@ -45,6 +47,16 @@ export function ContactSection() {
       await navigator.clipboard.writeText(SITE_CONFIG.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard restriction
+    }
+  };
+
+  const handleCopyDiscord = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.discordUsername);
+      setDiscordCopied(true);
+      setTimeout(() => setDiscordCopied(false), 2200);
     } catch {
       // Ignore clipboard restriction
     }
@@ -190,12 +202,12 @@ export function ContactSection() {
             </div>
 
             {/* Social Row */}
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
               <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3.5 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
+                className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
               >
                 <Github className="h-3.5 w-3.5" />
                 <span>GitHub</span>
@@ -204,7 +216,7 @@ export function ContactSection() {
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3.5 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
+                className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
               >
                 <Linkedin className="h-3.5 w-3.5" />
                 <span>LinkedIn</span>
@@ -213,10 +225,28 @@ export function ContactSection() {
                 href={leetcodeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3.5 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
+                className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
               >
                 <span>LeetCode</span>
               </a>
+              <button
+                type="button"
+                onClick={handleCopyDiscord}
+                title={`Discord: ${SITE_CONFIG.discordUsername} (Click to copy)`}
+                className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
+              >
+                {discordCopied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                    <span>Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <DiscordIcon className="h-3.5 w-3.5 text-[#8B643D] dark:text-[#C49A6C]" />
+                    <span>Discord</span>
+                  </>
+                )}
+              </button>
             </div>
 
             {/* Compact IndraIntel AI Shortcut Card */}
