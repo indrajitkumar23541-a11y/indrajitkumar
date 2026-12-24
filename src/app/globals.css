@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   /* Reference Editorial Studio Palette (Alternating Dark Espresso + Warm Ivory) */
   --bg: #F6F3ED;

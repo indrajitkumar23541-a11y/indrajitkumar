@@ -66,9 +66,9 @@ export function AboutSection() {
                 href={SITE_CONFIG.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#161412] px-5 py-2 text-xs font-semibold text-[#FAF7F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_28px_-12px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#26221E] dark:oled-bronze-btn dark:text-[#141210] sm:text-sm"
+                className="oled-bronze-btn group inline-flex min-h-[42px] items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold text-[#141210] transition-all duration-300 hover:-translate-y-0.5 sm:text-sm"
               >
-                <FileText className="h-3.5 w-3.5 text-[#C49A6C] dark:text-[#141210]" />
+                <FileText className="h-3.5 w-3.5 text-[#141210]" />
                 <span>View Resume PDF</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>

@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Briefcase, MapPin } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { scrollToPortfolioSection } from "@/lib/sectionNavigation";
 
 export function HeroSection() {
   return (
@@ -130,7 +133,17 @@ export function HeroSection() {
               className="mt-6 flex flex-col items-stretch gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3.5 md:justify-start"
             >
               <Link
-                href="#projects"
+                href="/projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const prefersReduced = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                  ).matches;
+                  scrollToPortfolioSection(
+                    "projects",
+                    prefersReduced ? "auto" : "smooth"
+                  );
+                }}
                 className="oled-bronze-btn group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold text-[#141210] transition-all duration-300 hover:-translate-y-0.5 sm:w-auto sm:text-sm"
               >
                 <span>Explore Projects</span>

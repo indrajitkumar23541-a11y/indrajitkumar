@@ -7,6 +7,7 @@ export interface SocialLink {
 
 export interface ProjectItem {
   id: string;
+  slug: string;
   index: string;
   name: string;
   category: string;
@@ -302,6 +303,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: "indra-marketmind",
+    slug: "Indra-MarketMind",
     index: "01",
     name: "Indra-MarketMind",
     category: "AI-Powered Financial Market Intelligence Platform",
@@ -336,6 +338,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "prago-ai",
+    slug: "Prago-Medical-App",
     index: "02",
     name: "Prago Medical App",
     category: "AI Powered Medical Super App",
@@ -371,6 +374,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "velocity-x",
+    slug: "VELOCITY-X",
     index: "03",
     name: "VELOCITY X",
     category: "3D Cyber Highway Racing & Pursuit Game",
@@ -403,6 +407,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "promptly-ai",
+    slug: "Promptly-AI",
     index: "04",
     name: "Promptly-AI",
     category: "AI-Powered Image Generation & Editing Studio",
@@ -433,6 +438,21 @@ export const PROJECTS: ProjectItem[] = [
     artworkVariant: "promptly",
   },
 ];
+
+export function getProjectBySlug(slug: string): ProjectItem | null {
+  const normalized = decodeURIComponent(slug).trim().toLowerCase();
+  if (!normalized) return null;
+
+  return (
+    PROJECTS.find(
+      (p) =>
+        p.slug.toLowerCase() === normalized ||
+        p.id.toLowerCase() === normalized ||
+        p.name.toLowerCase().replace(/\s+/g, "-") === normalized ||
+        p.name.toLowerCase() === normalized
+    ) ?? null
+  );
+}
 
 export const EDUCATION_DATA = {
   institution: "Jagannath University",

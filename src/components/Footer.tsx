@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowUp,
   ArrowUpRight,
   Bot,
   Check,
@@ -17,16 +16,12 @@ import {
   Twitter,
 } from "lucide-react";
 import { PROJECTS, SITE_CONFIG, SOCIAL_LINKS } from "@/data/portfolio";
+import {
+  PORTFOLIO_SECTIONS,
+  scrollToPortfolioSection,
+  type PortfolioSectionId,
+} from "@/lib/sectionNavigation";
 import { DiscordIcon } from "./DiscordIcon";
-
-const FOOTER_NAV = [
-  { id: "hero", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" },
-];
 
 const FEATURED_SOCIAL_ICONS = ["github", "linkedin", "code", "twitter", "instagram"] as const;
 
@@ -64,31 +59,13 @@ export function Footer() {
 
   const handleSectionScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    sectionId: string
+    sectionId: PortfolioSectionId
   ) => {
-    const target = document.getElementById(sectionId);
-    if (!target) return;
-
     e.preventDefault();
-    const headerOffset = 64;
-    const targetTop =
-      target.getBoundingClientRect().top + window.scrollY - headerOffset;
-
-    window.scrollTo({
-      top: sectionId === "hero" ? 0 : Math.max(0, targetTop),
-      behavior: "smooth",
-    });
-
-    if (window.location.hash !== `#${sectionId}`) {
-      window.history.replaceState(null, "", `#${sectionId}`);
-    }
-  };
-
-  const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    if (window.location.hash) {
-      window.history.replaceState(null, "", "#hero");
-    }
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    scrollToPortfolioSection(sectionId, prefersReduced ? "auto" : "smooth");
   };
 
   return (
@@ -103,16 +80,16 @@ export function Footer() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1360px] px-5 pt-12 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-14 lg:px-14 lg:pt-16">
+      <div className="relative z-10 mx-auto max-w-[1360px] px-5 pt-12 pb-[max(3rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-14 sm:pb-14 lg:px-14 lg:pt-16 lg:pb-16">
         <div
           data-stagger-group
-          className="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 lg:grid-cols-12 lg:gap-12 lg:pb-12"
+          className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12"
         >
           {/* Left Identity & CTAs */}
           <div data-stagger-item className="lg:col-span-5">
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="#hero"
+              <Link
+                href="/"
                 onClick={(e) => handleSectionScroll(e, "hero")}
                 className="inline-flex items-center gap-2.5 text-left"
               >
@@ -122,7 +99,7 @@ export function Footer() {
                 <span className="font-display text-lg font-semibold tracking-tight text-[#F4F0E9]">
                   {SITE_CONFIG.name}
                 </span>
-              </a>
+              </Link>
 
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-[#D6CFC5]">
                 <span className="relative flex h-1.5 w-1.5">
@@ -177,15 +154,15 @@ export function Footer() {
                 Navigation
               </p>
               <ul className="mt-4 space-y-2.5 text-sm">
-                {FOOTER_NAV.map((item) => (
+                {PORTFOLIO_SECTIONS.map((item) => (
                   <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
+                    <Link
+                      href={item.path}
                       onClick={(e) => handleSectionScroll(e, item.id)}
                       className="inline-block text-[#C9C2B8] transition-colors hover:text-[#D2AE85]"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -283,26 +260,6 @@ export function Footer() {
               )}
             </div>
           </div>
-        </div>
-
-        {/* Bottom Copyright & Back to Top Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 pt-6 text-center text-xs text-[#8E8880] sm:flex-row sm:text-left">
-          <p>
-            &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
-          </p>
-
-          <p className="font-mono-tech text-[11px] tracking-wide text-[#7E7870]">
-            {SITE_CONFIG.shortLocation} • Built with Next.js &amp; Tailwind CSS
-          </p>
-
-          <button
-            type="button"
-            onClick={handleBackToTop}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 py-1.5 text-xs font-medium text-[#D6CFC5] transition-colors hover:border-[#C49A6C] hover:text-[#D2AE85]"
-          >
-            <span>Back to Top</span>
-            <ArrowUp className="h-3.5 w-3.5" />
-          </button>
         </div>
       </div>
     </footer>

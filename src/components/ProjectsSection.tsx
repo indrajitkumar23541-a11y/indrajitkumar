@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Github, X } from "lucide-react";
-import { PROJECTS, type ProjectItem } from "@/data/portfolio";
+import { PROJECTS, getProjectBySlug, type ProjectItem } from "@/data/portfolio";
 import { ProjectArtwork } from "./ProjectArtwork";
 
 interface PillRect {
@@ -159,24 +159,69 @@ function ProjectActionBar({
   );
 }
 
-export function ProjectsSection() {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
-    null
+export function ProjectsSection({
+  initialProjectSlug,
+}: {
+  initialProjectSlug?: string;
+}) {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(() =>
+    initialProjectSlug ? getProjectBySlug(initialProjectSlug) : null
   );
+
+  const openCaseStudy = useCallback((project: ProjectItem) => {
+    setSelectedProject(project);
+    const targetUrl = `/projects/${project.slug}`;
+    if (window.location.pathname !== targetUrl) {
+      window.history.pushState({ projectSlug: project.slug }, "", targetUrl);
+    }
+  }, []);
+
+  const closeCaseStudy = useCallback(() => {
+    setSelectedProject(null);
+    if (window.location.pathname.startsWith("/projects/")) {
+      window.history.replaceState(null, "", "/projects");
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const path = window.location.pathname;
+      if (path.startsWith("/projects/")) {
+        const slug = path.slice("/projects/".length);
+        setSelectedProject(getProjectBySlug(slug));
+      } else {
+        setSelectedProject(null);
+      }
+    };
+
+    const onSectionChange = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (detail && detail !== "projects") {
+        setSelectedProject(null);
+      }
+    };
+
+    window.addEventListener("popstate", onPopState);
+    window.addEventListener("portfolio:section-change", onSectionChange);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("portfolio:section-change", onSectionChange);
+    };
+  }, []);
 
   useEffect(() => {
     if (!selectedProject) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedProject(null);
+      if (e.key === "Escape") closeCaseStudy();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [selectedProject]);
+  }, [selectedProject, closeCaseStudy]);
 
   return (
     <section
@@ -221,7 +266,7 @@ export function ProjectsSection() {
               {/* Interactive Artwork Showcase */}
               <button
                 type="button"
-                onClick={() => setSelectedProject(project)}
+                onClick={() => openCaseStudy(project)}
                 aria-label={`Open ${project.name} details`}
                 className="block w-full overflow-hidden border-b border-white/10 text-left focus-visible:outline-2 focus-visible:outline-[#C49A6C]"
               >
@@ -268,7 +313,7 @@ export function ProjectsSection() {
                 {/* Card Footer Actions (Sliding Cursor-Tracking Pill) */}
                 <ProjectActionBar
                   project={project}
-                  onOpenCaseStudy={setSelectedProject}
+                  onOpenCaseStudy={openCaseStudy}
                 />
               </div>
             </article>
@@ -283,7 +328,7 @@ export function ProjectsSection() {
           aria-modal="true"
           aria-labelledby="project-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-          onClick={() => setSelectedProject(null)}
+          onClick={closeCaseStudy}
         >
           <div
             className="oled-glass-card animate-modal-in max-h-[88dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border p-5 text-[#FAF7F2] shadow-2xl sm:p-8"
@@ -303,7 +348,7 @@ export function ProjectsSection() {
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedProject(null)}
+                onClick={closeCaseStudy}
                 aria-label="Close project details"
                 className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/70 hover:text-white"
               >

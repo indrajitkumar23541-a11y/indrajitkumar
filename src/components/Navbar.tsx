@@ -5,32 +5,28 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Bot, FileText } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
+import {
+  PORTFOLIO_SECTIONS,
+  getActiveProgrammaticScrollLock,
+  getPathForSection,
+  getSectionIdFromPath,
+  scrollToPortfolioSection,
+  type PortfolioSectionId,
+} from "@/lib/sectionNavigation";
 import { ThemeToggle } from "./ThemeToggle";
-
-const NAV_ITEMS = [
-  { id: "hero", index: "01", label: "Home", href: "/#hero" },
-  { id: "about", index: "02", label: "About", href: "/#about" },
-  { id: "projects", index: "03", label: "Projects", href: "/#projects" },
-  { id: "skills", index: "04", label: "Skills", href: "/#skills" },
-  { id: "education", index: "05", label: "Education", href: "/#education" },
-  { id: "contact", index: "06", label: "Contact", href: "/#contact" },
-];
-
-const SCROLL_ORDER_IDS = [
-  "hero",
-  "about",
-  "projects",
-  "skills",
-  "education",
-  "contact",
-];
 
 export function Navbar() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
+  const initialSection = getSectionIdFromPath(pathname) ?? "hero";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState("hero");
+  const [activeId, setActiveId] = useState<PortfolioSectionId>(initialSection);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const activeIdRef = useRef<PortfolioSectionId>(initialSection);
+
+  useEffect(() => {
+    activeIdRef.current = activeId;
+  }, [activeId]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -57,7 +53,16 @@ export function Navbar() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const updateActiveFromScroll = () => {
+    const isPortfolioPage = getSectionIdFromPath(pathname) !== null;
+    if (!isPortfolioPage) return;
+
+    // Wait briefly when landing directly on /projects, /about, etc. so mount scroll settles first
+    const allowUrlSyncAfter =
+      initialSection !== "hero" ? performance.now() + 180 : 0;
+
+    let rafId = 0;
+
+    const computeScrollState = () => {
       const scrollY = window.scrollY;
       const maxScroll = Math.max(
         1,
@@ -65,61 +70,101 @@ export function Navbar() {
       );
       setScrollProgress(Math.min(1, Math.max(0, scrollY / maxScroll)));
 
-      if (scrollY < 100) {
-        setActiveId("hero");
+      if (performance.now() < allowUrlSyncAfter && scrollY < 40) {
         return;
       }
 
-      const headerH = headerRef.current?.offsetHeight ?? 64;
-      const probeY = scrollY + headerH + 48;
-      for (let i = SCROLL_ORDER_IDS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(SCROLL_ORDER_IDS[i]);
-        if (el) {
-          const top = el.getBoundingClientRect().top + scrollY;
-          if (probeY >= top) {
-            setActiveId(SCROLL_ORDER_IDS[i]);
-            return;
+      const lockedId = getActiveProgrammaticScrollLock();
+      if (lockedId) {
+        if (activeIdRef.current !== lockedId) {
+          activeIdRef.current = lockedId;
+          setActiveId(lockedId);
+        }
+        return;
+      }
+
+      let nextId: PortfolioSectionId = "hero";
+      if (scrollY >= 100) {
+        const headerH = headerRef.current?.offsetHeight ?? 64;
+        const probeY =
+          scrollY + headerH + Math.min(140, Math.round(window.innerHeight * 0.22));
+        for (let i = PORTFOLIO_SECTIONS.length - 1; i >= 0; i--) {
+          const sectionId = PORTFOLIO_SECTIONS[i].id;
+          const el = document.getElementById(sectionId);
+          if (el) {
+            const top = el.getBoundingClientRect().top + scrollY;
+            if (probeY >= top) {
+              nextId = sectionId;
+              break;
+            }
           }
         }
       }
+
+      if (activeIdRef.current !== nextId) {
+        activeIdRef.current = nextId;
+        setActiveId(nextId);
+      }
+
+      if (window.location.pathname.startsWith("/projects/")) {
+        if (activeIdRef.current !== "projects") {
+          activeIdRef.current = "projects";
+          setActiveId("projects");
+        }
+        return;
+      }
+
+      const targetPath = getPathForSection(nextId);
+      if (window.location.pathname !== targetPath || window.location.hash) {
+        window.history.replaceState(null, "", targetPath);
+      }
     };
 
-    updateActiveFromScroll();
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-    return () => window.removeEventListener("scroll", updateActiveFromScroll);
-  }, []);
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(computeScrollState);
+    };
+
+    const onExternalSectionChange = (e: Event) => {
+      const detail = (e as CustomEvent<PortfolioSectionId>).detail;
+      if (detail) {
+        activeIdRef.current = detail;
+        setActiveId(detail);
+      }
+    };
+
+    // Sync progress bar without clobbering deep-link initial URL
+    const initTimer = setTimeout(computeScrollState, initialSection !== "hero" ? 200 : 0);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("portfolio:section-change", onExternalSectionChange);
+
+    return () => {
+      clearTimeout(initTimer);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener(
+        "portfolio:section-change",
+        onExternalSectionChange
+      );
+    };
+  }, [pathname, initialSection]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    id: string
+    id: PortfolioSectionId
   ) => {
-    setActiveId(id);
     setMenuOpen(false);
-
-    if (pathname !== "/") return;
+    const isPortfolioPage = getSectionIdFromPath(pathname) !== null;
+    if (!isPortfolioPage) return;
 
     e.preventDefault();
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     const behavior: ScrollBehavior = prefersReduced ? "auto" : "smooth";
-
-    if (id === "hero") {
-      window.scrollTo({ top: 0, behavior });
-      window.history.replaceState(null, "", "/");
-      return;
-    }
-
-    const target = document.getElementById(id);
-    if (!target) return;
-
     const headerHeight = headerRef.current?.offsetHeight ?? 64;
-    const targetTop = Math.max(
-      0,
-      Math.round(target.getBoundingClientRect().top + window.scrollY - headerHeight)
-    );
-    window.scrollTo({ top: targetTop, behavior });
-    window.history.replaceState(null, "", `/#${id}`);
+
+    scrollToPortfolioSection(id, behavior, headerHeight);
   };
 
   return (
@@ -130,7 +175,7 @@ export function Navbar() {
       >
         <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
           <Link
-            href="/#hero"
+            href="/"
             onClick={(e) => handleNavClick(e, "hero")}
             className="inline-flex min-w-0 items-center gap-2.5 focus:outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#C49A6C] sm:gap-3"
           >
@@ -146,12 +191,12 @@ export function Navbar() {
             className="hidden items-center gap-7 lg:flex"
             aria-label="Primary Navigation"
           >
-            {NAV_ITEMS.map((item) => {
+            {PORTFOLIO_SECTIONS.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <Link
-                  key={item.href}
-                  href={item.href}
+                  key={item.path}
+                  href={item.path}
                   onClick={(e) => handleNavClick(e, item.id)}
                   className={`relative py-1 text-sm font-semibold tracking-wide transition-colors focus:outline-none focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#C49A6C] ${
                     isActive
@@ -189,23 +234,17 @@ export function Navbar() {
               <span className="relative h-3.5 w-4" aria-hidden="true">
                 <span
                   className={`absolute left-0 block h-[1.5px] w-4 rounded-full bg-current transition-all duration-300 ease-out ${
-                    menuOpen
-                      ? "top-[6px] rotate-45"
-                      : "top-0 rotate-0"
+                    menuOpen ? "top-[6px] rotate-45" : "top-0 rotate-0"
                   }`}
                 />
                 <span
                   className={`absolute left-0 top-[6px] block h-[1.5px] rounded-full bg-current transition-all duration-200 ease-out ${
-                    menuOpen
-                      ? "w-0 opacity-0"
-                      : "w-4 opacity-100"
+                    menuOpen ? "w-0 opacity-0" : "w-4 opacity-100"
                   }`}
                 />
                 <span
                   className={`absolute left-0 block h-[1.5px] w-4 rounded-full bg-current transition-all duration-300 ease-out ${
-                    menuOpen
-                      ? "top-[6px] -rotate-45"
-                      : "top-[12px] rotate-0"
+                    menuOpen ? "top-[6px] -rotate-45" : "top-[12px] rotate-0"
                   }`}
                 />
               </span>
@@ -256,12 +295,12 @@ export function Navbar() {
         </div>
 
         <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
-          {NAV_ITEMS.map((item, idx) => {
+          {PORTFOLIO_SECTIONS.map((item, idx) => {
             const isActive = activeId === item.id;
             return (
               <Link
-                key={item.href}
-                href={item.href}
+                key={item.path}
+                href={item.path}
                 tabIndex={menuOpen ? undefined : -1}
                 onClick={(e) => handleNavClick(e, item.id)}
                 style={{

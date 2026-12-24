@@ -3,6 +3,10 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  getSectionIdFromPath,
+  isRouteSectionSlug,
+} from "@/lib/sectionNavigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,9 +21,25 @@ export function EditorialAnimator({ children }: { children: React.ReactNode }) {
 
     ScrollTrigger.config({ ignoreMobileResize: true });
 
+    const pathSection = getSectionIdFromPath(window.location.pathname);
+    const hashSlug = window.location.hash.replace(/^#/, "");
+    const initialDeepTarget =
+      pathSection && pathSection !== "hero"
+        ? pathSection
+        : isRouteSectionSlug(hashSlug)
+          ? hashSlug
+          : null;
+
+    const targetEl = initialDeepTarget
+      ? document.getElementById(initialDeepTarget)
+      : null;
+    const expectedScrollTop = targetEl
+      ? Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - 64)
+      : window.scrollY;
+
     const ctx = gsap.context(() => {
-      // Only animate hero entrance if page starts near the top (never hide on #hash deep links)
-      if (window.scrollY < 160) {
+      // Only animate hero entrance when landing directly on top of Home
+      if (!initialDeepTarget && window.scrollY < 160) {
         gsap.from("[data-hero-reveal]", {
           y: 22,
           opacity: 0,
@@ -68,6 +88,9 @@ export function EditorialAnimator({ children }: { children: React.ReactNode }) {
         ease: "sine.inOut",
       });
 
+      const thresholdY =
+        expectedScrollTop + window.innerHeight * 0.95 - window.scrollY;
+
       // Individual editorial block reveals
       const revealTargets = [
         ...gsap.utils.toArray<HTMLElement>("[data-reveal]"),
@@ -76,7 +99,7 @@ export function EditorialAnimator({ children }: { children: React.ReactNode }) {
 
       revealTargets.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) return;
+        if (rect.top < thresholdY) return;
 
         gsap.from(el, {
           y: 22,
@@ -99,7 +122,7 @@ export function EditorialAnimator({ children }: { children: React.ReactNode }) {
 
       staggerGroups.forEach((group) => {
         const rect = group.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) return;
+        if (rect.top < thresholdY) return;
 
         const items = group.querySelectorAll<HTMLElement>("[data-stagger-item]");
         if (items.length === 0) return;
@@ -125,7 +148,7 @@ export function EditorialAnimator({ children }: { children: React.ReactNode }) {
       );
       timelineLines.forEach((line) => {
         const rect = line.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) return;
+        if (rect.top < thresholdY) return;
 
         gsap.from(line, {
           scaleY: 0,
