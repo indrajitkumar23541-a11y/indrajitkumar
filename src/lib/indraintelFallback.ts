@@ -10,8 +10,8 @@ export function getFallbackMarkdownReply(queryText: string): string {
     lower.includes("pdf")
   ) {
     return [
-      "**Official Verified Resume:** Indrajit's latest ATS-compliant resume is ready to view or download:",
-      `- [View or Download Resume PDF](${SITE_CONFIG.resumePath})`,
+      "**Official Verified Resume:** Indrajit's latest ATS-compliant resume is ready to view:",
+      `- [View Resume PDF](${SITE_CONFIG.resumePath})`,
       `- Email: [${SITE_CONFIG.email}](mailto:${SITE_CONFIG.email})`,
     ].join("\n");
   }
@@ -124,9 +124,8 @@ export function getFallbackMarkdownReply(queryText: string): string {
     return [
       "**Contact Information:**",
       `- **Email:** [${SITE_CONFIG.email}](mailto:${SITE_CONFIG.email})`,
-      `- **Phone:** ${SITE_CONFIG.phone}`,
       `- **Discord:** ${SITE_CONFIG.discordUsername}`,
-      `- **Resume:** [Download Resume PDF](${SITE_CONFIG.resumePath})`,
+      `- **Resume:** [View Resume PDF](${SITE_CONFIG.resumePath})`,
       "- **Location:** Jaipur, Rajasthan, India",
     ].join("\n");
   }

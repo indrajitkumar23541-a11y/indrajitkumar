@@ -30,11 +30,20 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="flex min-h-[calc(100dvh-4rem)] scroll-mt-16 items-center bg-[var(--ivory-band)] py-7 text-[var(--ivory-text)] sm:py-9 lg:py-8"
+      className="relative flex min-h-[calc(100dvh-4rem)] scroll-mt-16 items-center overflow-hidden bg-[var(--ivory-band)] py-7 text-[var(--ivory-text)] sm:py-9 lg:py-8"
     >
-      <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-8 xl:px-14">
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-8 xl:px-14">
+        {/* Subtle oversized background "Skills" watermark (Left-aligned) */}
+        <span
+          aria-hidden="true"
+          data-watermark
+          className="font-display pointer-events-none absolute -top-4 left-4 select-none text-[4.5rem] font-bold leading-none tracking-tight text-[#C49A6C]/[0.12] sm:-top-7 sm:left-[8%] sm:text-[6.5rem] lg:-top-9 lg:left-[10%] lg:text-[7.5rem]"
+        >
+          Skills
+        </span>
+
         {/* Compact Centered Editorial Header */}
-        <div data-reveal className="mx-auto max-w-2xl text-center">
+        <div data-reveal className="relative z-10 mx-auto max-w-2xl text-center">
           <p className="text-xs font-medium tracking-wider text-[#8B643D] dark:text-[#C49A6C]">
             03 · Technical Expertise
           </p>
@@ -66,10 +75,11 @@ export function SkillsSection() {
               <article
                 key={group.id}
                 data-stagger-item
+                data-oled-card
                 className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 transition-all duration-300 hover:-translate-y-1 sm:p-5 ${colSpanClass} ${
                   isAiSpotlight
-                    ? "border-white/12 bg-[#161412] text-[#F4F0E9] shadow-[var(--shadow-editorial)] hover:border-[#C49A6C]/45"
-                    : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ivory-text)] hover:border-[#C49A6C]/50"
+                    ? "oled-glass-card text-[#FAF7F2] hover:border-[#C49A6C]/50"
+                    : "ivory-glass-card border-[var(--border)] text-[var(--ivory-text)] hover:border-[#C49A6C]/55"
                 }`}
               >
                 {isAiSpotlight && (

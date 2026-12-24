@@ -58,8 +58,6 @@ export const SITE_CONFIG = {
   shortLocation: "Jaipur, India",
   availability: "Open to SDE Roles & Internships",
   email: "indrajitkumar23541@gmail.com",
-  phone: "+91-7061661897",
-  phoneHref: "tel:+917061661897",
   domain: "https://indrajitkumar.me",
   resumePath: "/docs/Software_Developer_Engineer_Resume07.pdf",
   resumeFilename: "Software_Developer_Engineer_Resume07.pdf",

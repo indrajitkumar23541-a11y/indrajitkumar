@@ -66,7 +66,7 @@ export function AboutSection() {
                 href={SITE_CONFIG.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#161412] px-5 py-2 text-xs font-semibold text-[#F4F0E9] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2A2622] dark:bg-[#D2AE85] dark:text-[#141210] dark:hover:bg-[#DFC09C] sm:text-sm"
+                className="group inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#161412] px-5 py-2 text-xs font-semibold text-[#FAF7F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_28px_-12px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#26221E] dark:oled-bronze-btn dark:text-[#141210] sm:text-sm"
               >
                 <FileText className="h-3.5 w-3.5 text-[#C49A6C] dark:text-[#141210]" />
                 <span>View Resume PDF</span>
@@ -75,7 +75,7 @@ export function AboutSection() {
 
               <Link
                 href="/chat"
-                className="group inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 py-2 text-xs font-medium text-[var(--ivory-text)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C] sm:text-sm"
+                className="ivory-glass-card group inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 py-2 text-xs font-medium text-[var(--ivory-text)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C] sm:text-sm"
               >
                 <Bot className="h-3.5 w-3.5 text-[#8B643D] dark:text-[#C49A6C]" />
                 <span>Ask IndraIntel AI</span>
@@ -121,7 +121,10 @@ export function AboutSection() {
 
           {/* Right Column: Dark Studio Recruiter Snapshot & Philosophy Card */}
           <div className="lg:col-span-5" data-reveal>
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#161412] p-6 text-[#F4F0E9] shadow-[var(--shadow-editorial)] transition-transform duration-500 hover:-translate-y-1 sm:p-7">
+            <div
+              data-oled-card
+              className="oled-glass-card relative overflow-hidden rounded-2xl border p-6 text-[#FAF7F2] transition-all duration-500 hover:-translate-y-1 hover:border-[#C49A6C]/40 sm:p-7"
+            >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
@@ -179,7 +182,8 @@ export function AboutSection() {
             <div
               key={pillar.index}
               data-stagger-item
-              className="group rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#C49A6C]/50"
+              data-oled-card
+              className="ivory-glass-card group overflow-hidden rounded-xl border border-[var(--border)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#C49A6C]/55"
             >
               <div className="flex items-center justify-between">
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#C49A6C]/15 text-[#8B643D] transition-transform duration-300 group-hover:scale-110 dark:text-[#C49A6C]">

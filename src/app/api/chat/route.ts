@@ -44,7 +44,7 @@ VERIFIED DOSSIER ON INDRAJIT KUMAR:
   3. VELOCITY X — 3D Cyber Highway Racing & Pursuit Game (React.js, TypeScript, Three.js, WebGL 2.0, Vite, Web Audio API, Capacitor, Electron) - https://indrajitkumar23541-a11y.github.io/VELOCITY-X/
   4. Promptly-AI — AI-Powered Image Generation & Editing Studio (Python, PyTorch, Stable Diffusion, Gradio, FastAPI, Hugging Face Transformers, OpenCLIP, GFPGAN, CodeFormer) - https://github.com/indrajitkumar23541-a11y?tab=repositories
 - Resume PDF: /docs/Software_Developer_Engineer_Resume07.pdf
-- Contact: indrajitkumar23541@gmail.com | +91-7061661897 | Jaipur, Rajasthan, India.
+- Contact: indrajitkumar23541@gmail.com | Jaipur, Rajasthan, India.
 - Official Profiles:
   • GitHub: https://github.com/indrajitkumar23541-a11y
   • LinkedIn: https://www.linkedin.com/in/indrajit-kumar-221284218/

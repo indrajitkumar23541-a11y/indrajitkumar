@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Briefcase, Download, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Briefcase, MapPin } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
 
 export function HeroSection() {
@@ -9,13 +9,21 @@ export function HeroSection() {
       id="hero"
       className="relative flex min-h-[calc(100dvh-4rem)] scroll-mt-16 items-center overflow-hidden bg-[var(--dark-band)] text-[var(--dark-text)] md:items-end"
     >
-      {/* Warm bronze radial hero lighting matching reference */}
+      {/* Warm OLED bronze radial studio lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 52% 84% at 69% 46%, rgba(196, 154, 108, 0.28) 0%, rgba(122, 86, 52, 0.12) 45%, transparent 74%)",
+            "radial-gradient(ellipse 56% 88% at 69% 46%, rgba(212, 170, 120, 0.34) 0%, rgba(132, 92, 54, 0.14) 44%, transparent 74%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full opacity-35 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(210, 174, 133, 0.25) 0%, transparent 70%)",
         }}
       />
 
@@ -86,7 +94,7 @@ export function HeroSection() {
           <div className="order-2 pb-8 text-center md:order-1 md:col-span-6 md:self-center md:py-10 md:text-left lg:col-span-6 lg:-translate-y-4 lg:py-12">
             <div
               data-hero-reveal
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs text-[#F4F0E9] sm:mb-5"
+              className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs text-[#FAF7F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md sm:mb-5"
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-65" />
@@ -97,11 +105,14 @@ export function HeroSection() {
 
             <h1
               data-hero-reveal
-              className="font-display text-[clamp(1.9rem,8vw,4.35rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-[#F4F0E9] md:text-[clamp(2.25rem,4.3vw,4.35rem)]"
+              className="font-display text-[clamp(1.9rem,8vw,4.35rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-[#FAF7F2] md:text-[clamp(2.25rem,4.3vw,4.35rem)]"
             >
               Engineering Ideas
               <br />
-              Into <span className="text-[#C49A6C]">Intelligent</span>
+              Into{" "}
+              <span className="bg-gradient-to-r from-[#DFBF96] via-[#EBD0AC] to-[#C49A6C] bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(210,174,133,0.28)]">
+                Intelligent
+              </span>
               <br />
               Experiences.
             </h1>
@@ -120,7 +131,7 @@ export function HeroSection() {
             >
               <Link
                 href="#projects"
-                className="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#D2AE85] px-6 py-3 text-xs font-semibold text-[#141210] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#DFC09C] hover:shadow-[0_12px_28px_-10px_rgba(210,174,133,0.45)] sm:w-auto sm:text-sm"
+                className="oled-bronze-btn group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold text-[#141210] transition-all duration-300 hover:-translate-y-0.5 sm:w-auto sm:text-sm"
               >
                 <span>Explore Projects</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -130,11 +141,10 @@ export function HeroSection() {
                 href={SITE_CONFIG.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                download={SITE_CONFIG.resumeFilename}
-                className="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-6 py-3 text-xs font-medium text-[#F4F0E9] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C] hover:text-[#C49A6C] sm:w-auto sm:text-sm"
+                className="group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.04] px-6 py-3 text-xs font-medium text-[#FAF7F2] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]/70 hover:bg-white/[0.08] hover:text-[#DFC09C] sm:w-auto sm:text-sm"
               >
-                <span>Download Resume</span>
-                <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                <span>View Resume</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </div>
 

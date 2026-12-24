@@ -138,7 +138,6 @@ export default function RootLayout({
         url: SITE_CONFIG.domain,
         image: `${SITE_CONFIG.domain}${SITE_CONFIG.ogImagePath}`,
         email: `mailto:${SITE_CONFIG.email}`,
-        telephone: SITE_CONFIG.phone,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Jaipur",

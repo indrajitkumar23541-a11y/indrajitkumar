@@ -27,10 +27,14 @@ export function ProjectArtwork({
         }
         className="object-cover object-center"
       />
-      {/* Subtle studio blend into dark card surface */}
+      {/* Subtle studio blend + crystal OLED top-sheen */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1B1815]/55 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F0E0D]/65 via-transparent to-white/[0.06]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-100"
       />
     </div>
   );

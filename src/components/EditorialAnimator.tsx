@@ -164,7 +164,60 @@ export function EditorialAnimator({ children }: { children: React.ReactNode }) {
       ScrollTrigger.refresh();
     }, rootRef);
 
-    return () => ctx.revert();
+    // Delegated cursor-reactive OLED mirror sheen across [data-oled-card] elements
+    const rootEl = rootRef.current;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    let activeCard: HTMLElement | null = null;
+    let rafId = 0;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (!finePointer) return;
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+        "[data-oled-card]"
+      );
+
+      if (activeCard && activeCard !== target) {
+        activeCard.removeAttribute("data-spot-active");
+      }
+
+      if (!target) {
+        activeCard = null;
+        return;
+      }
+
+      activeCard = target;
+      const clientX = e.clientX;
+      const clientY = e.clientY;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const rect = target.getBoundingClientRect();
+        target.style.setProperty("--spot-x", `${clientX - rect.left}px`);
+        target.style.setProperty("--spot-y", `${clientY - rect.top}px`);
+        target.setAttribute("data-spot-active", "true");
+      });
+    };
+
+    const handlePointerLeave = () => {
+      cancelAnimationFrame(rafId);
+      if (activeCard) {
+        activeCard.removeAttribute("data-spot-active");
+        activeCard = null;
+      }
+    };
+
+    if (finePointer) {
+      rootEl.addEventListener("pointermove", handlePointerMove, { passive: true });
+      rootEl.addEventListener("pointerleave", handlePointerLeave);
+    }
+
+    return () => {
+      ctx.revert();
+      cancelAnimationFrame(rafId);
+      if (finePointer) {
+        rootEl.removeEventListener("pointermove", handlePointerMove);
+        rootEl.removeEventListener("pointerleave", handlePointerLeave);
+      }
+    };
   }, []);
 
   return <div ref={rootRef}>{children}</div>;

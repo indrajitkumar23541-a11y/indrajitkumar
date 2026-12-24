@@ -5,10 +5,19 @@ export function JourneySection() {
   return (
     <section
       id="education"
-      className="flex min-h-[calc(100dvh-4rem)] scroll-mt-16 items-center bg-[var(--dark-band)] py-8 text-[var(--dark-text)] sm:py-10 lg:py-10"
+      className="relative flex min-h-[calc(100dvh-4rem)] scroll-mt-16 items-center overflow-hidden bg-[var(--dark-band)] py-8 text-[var(--dark-text)] sm:py-10 lg:py-10"
     >
-      <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-8 xl:px-14">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-8 xl:px-14">
+        {/* Subtle oversized background "Education" watermark */}
+        <span
+          aria-hidden="true"
+          data-watermark
+          className="font-display pointer-events-none absolute -top-6 left-4 select-none text-[4rem] font-bold leading-none tracking-tight text-[#C49A6C]/[0.09] sm:-top-10 sm:left-[10%] sm:text-[6rem] lg:-top-12 lg:left-[12%] lg:text-[7.25rem]"
+        >
+          Education
+        </span>
+
+        <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           {/* Left Column: Education & Coursework */}
           <div className="lg:col-span-6" data-reveal>
             <p className="text-xs font-medium tracking-wider text-[#C49A6C]">
@@ -18,7 +27,10 @@ export function JourneySection() {
               My Academic Journey.
             </h2>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#1B1815] p-6 transition-colors duration-300 hover:border-[#C49A6C]/30 sm:p-7">
+            <div
+              data-oled-card
+              className="oled-glass-card mt-6 overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]/40 sm:p-7"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                 <span className="inline-flex items-center gap-2 text-xs font-medium text-[#C49A6C]">
                   <GraduationCap className="h-4 w-4" />
@@ -68,7 +80,10 @@ export function JourneySection() {
 
           {/* Right Column: Vertical Bronze Timeline & Verified Certifications */}
           <div className="lg:col-span-6" data-reveal>
-            <div className="rounded-2xl border border-white/10 bg-[#1B1815] p-6 transition-colors duration-300 hover:border-[#C49A6C]/30 sm:p-8">
+            <div
+              data-oled-card
+              className="oled-glass-card overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]/40 sm:p-8"
+            >
               <div className="mb-6 flex items-center gap-2 border-b border-white/10 pb-4">
                 <Award className="h-4 w-4 text-[#C49A6C]" />
                 <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C49A6C]">

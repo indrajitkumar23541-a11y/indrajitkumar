@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Bot, Download } from "lucide-react";
+import { ArrowUpRight, Bot, FileText } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -30,6 +30,7 @@ export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("hero");
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -58,6 +59,12 @@ export function Navbar() {
   useEffect(() => {
     const updateActiveFromScroll = () => {
       const scrollY = window.scrollY;
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      setScrollProgress(Math.min(1, Math.max(0, scrollY / maxScroll)));
+
       if (scrollY < 100) {
         setActiveId("hero");
         return;
@@ -119,7 +126,7 @@ export function Navbar() {
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 w-full border-b border-white/[0.07] bg-[var(--dark-band)]/92 text-[var(--dark-text)] backdrop-blur-xl"
+        className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#0B0A09]/88 text-[var(--dark-text)] shadow-[inset_0_1px_0_rgba(255,245,232,0.08),0_12px_32px_-16px_rgba(0,0,0,0.75)] backdrop-blur-2xl"
       >
         <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
           <Link
@@ -205,6 +212,17 @@ export function Navbar() {
             </button>
           </div>
         </div>
+
+        {/* Specular OLED Bronze Scroll-Progress Hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-white/[0.04]"
+        >
+          <div
+            className="h-full bg-gradient-to-r from-[#C49A6C]/70 via-[#E7C8A0] to-[#C49A6C] shadow-[0_0_12px_rgba(226,191,147,0.75)] transition-[width] duration-150 ease-out"
+            style={{ width: `${Math.round(scrollProgress * 100)}%` }}
+          />
+        </div>
       </header>
 
       {/* Fixed Overlay Backdrop (Zero Layout Shift on Page Below) */}
@@ -278,13 +296,14 @@ export function Navbar() {
         <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
           <a
             href={SITE_CONFIG.resumePath}
-            download={SITE_CONFIG.resumeFilename}
+            target="_blank"
+            rel="noopener noreferrer"
             tabIndex={menuOpen ? undefined : -1}
             onClick={() => setMenuOpen(false)}
             className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#D2AE85] px-3 py-2 text-xs font-semibold text-[#141210] transition-colors hover:bg-[#DFC09C]"
           >
-            <Download className="h-3.5 w-3.5" />
-            <span>Resume</span>
+            <FileText className="h-3.5 w-3.5" />
+            <span>View Resume</span>
           </a>
 
           <Link

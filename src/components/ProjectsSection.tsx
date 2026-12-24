@@ -181,11 +181,20 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="flex min-h-[calc(100dvh-4rem)] scroll-mt-16 items-center bg-[var(--dark-band)] py-6 text-[var(--dark-text)] sm:py-8 lg:py-8"
+      className="relative flex min-h-[calc(100dvh-4rem)] scroll-mt-16 items-center overflow-hidden bg-[var(--dark-band)] py-6 text-[var(--dark-text)] sm:py-8 lg:py-8"
     >
-      <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 xl:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-6 xl:px-10">
+        {/* Subtle oversized background "Projects" watermark (Right-aligned) */}
+        <span
+          aria-hidden="true"
+          data-watermark
+          className="font-display pointer-events-none absolute -top-4 right-4 select-none text-[4.25rem] font-bold leading-none tracking-tight text-[#C49A6C]/[0.09] sm:-top-7 sm:right-[8%] sm:text-[6.25rem] lg:-top-9 lg:right-[10%] lg:text-[7.25rem]"
+        >
+          Projects
+        </span>
+
         {/* Centered Editorial Header */}
-        <div data-reveal className="mx-auto max-w-3xl text-center">
+        <div data-reveal className="relative z-10 mx-auto max-w-3xl text-center">
           <p className="text-xs font-medium tracking-wider text-[#C49A6C]">
             02 · Selected Work
           </p>
@@ -206,7 +215,8 @@ export function ProjectsSection() {
             <article
               key={project.id}
               data-stagger-item
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1B1815] text-[#F4F0E9] shadow-[var(--shadow-editorial)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C49A6C]/45 hover:shadow-[0_24px_48px_-20px_rgba(196,154,108,0.22)]"
+              data-oled-card
+              className="oled-glass-card group flex flex-col overflow-hidden rounded-2xl border text-[#FAF7F2] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C49A6C]/50 hover:shadow-[0_26px_54px_-18px_rgba(196,154,108,0.28)]"
             >
               {/* Interactive Artwork Showcase */}
               <button
@@ -276,7 +286,7 @@ export function ProjectsSection() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="animate-modal-in max-h-[88dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#161412] p-5 text-[#F4F0E9] shadow-2xl sm:p-8"
+            className="oled-glass-card animate-modal-in max-h-[88dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border p-5 text-[#FAF7F2] shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">

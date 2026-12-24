@@ -8,13 +8,12 @@ import {
   Bot,
   Check,
   Code2,
-  Download,
+  FileText,
   Github,
   Instagram,
   Linkedin,
   Mail,
   MapPin,
-  Phone,
   Twitter,
 } from "lucide-react";
 import { PROJECTS, SITE_CONFIG, SOCIAL_LINKS } from "@/data/portfolio";
@@ -93,7 +92,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0F0E0D] text-[#F4F0E9]">
+    <footer className="relative overflow-hidden border-t border-white/12 bg-[#080706] text-[#FAF7F2] shadow-[inset_0_1px_0_rgba(255,245,232,0.1)]">
       {/* Subtle studio bronze ambient glow */}
       <div
         aria-hidden="true"
@@ -152,11 +151,12 @@ export function Footer() {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={SITE_CONFIG.resumePath}
-                download={SITE_CONFIG.resumeFilename}
-                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full bg-[#D2AE85] px-5 py-2 text-xs font-semibold text-[#141210] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#DFC09C] sm:w-auto"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="oled-bronze-btn inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full px-5 py-2 text-xs font-semibold text-[#141210] transition-all duration-300 hover:-translate-y-0.5 sm:w-auto"
               >
-                <Download className="h-3.5 w-3.5" />
-                <span>Download Resume</span>
+                <FileText className="h-3.5 w-3.5" />
+                <span>View Resume</span>
               </a>
 
               <Link
@@ -235,13 +235,10 @@ export function Footer() {
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C49A6C]" />
                   <span>{SITE_CONFIG.email}</span>
                 </a>
-                <a
-                  href={SITE_CONFIG.phoneHref}
-                  className="flex items-center gap-2 text-[#C9C2B8] transition-colors hover:text-[#D2AE85]"
-                >
-                  <Phone className="h-4 w-4 shrink-0 text-[#C49A6C]" />
-                  <span>{SITE_CONFIG.phone}</span>
-                </a>
+                <p className="flex items-center gap-2 text-[#C9C2B8]">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#C49A6C]" />
+                  <span>{SITE_CONFIG.shortLocation}</span>
+                </p>
               </div>
 
               <div className="mt-5 flex flex-wrap gap-2">

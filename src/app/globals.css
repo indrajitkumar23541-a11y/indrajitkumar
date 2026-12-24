@@ -13,43 +13,43 @@
   --border: rgba(36, 33, 30, 0.12);
   --border-strong: rgba(36, 33, 30, 0.22);
 
-  /* Band-specific tokens matching the reference image */
-  --dark-band: #141210;
-  --dark-card: #171512;
-  --dark-border: rgba(244, 240, 233, 0.12);
+  /* Band-specific tokens: True OLED Obsidian Espresso + Warm Ivory */
+  --dark-band: #0C0B0A;
+  --dark-card: #12100E;
+  --dark-border: rgba(255, 245, 232, 0.12);
   --ivory-band: #F3EBE0;
   --tan-band: #E8D9C6;
-  --ivory-text: #24211E;
-  --ivory-muted: #6C645C;
-  --dark-text: #F4F0E9;
-  --dark-muted: #A6A098;
+  --ivory-text: #1B1815;
+  --ivory-muted: #625A52;
+  --dark-text: #FAF7F2;
+  --dark-muted: #B0A99F;
 
-  --shadow-editorial: 0 24px 60px -24px rgba(17, 17, 16, 0.22);
+  --shadow-editorial: 0 28px 65px -24px rgba(0, 0, 0, 0.55);
   color-scheme: light;
 }
 
 html.dark {
-  --bg: #111110;
-  --surface: #1B1A18;
-  --surface-elevated: #23211E;
-  --text-primary: #F4F0E9;
-  --text-secondary: #A6A098;
+  --bg: #080706;
+  --surface: #12100E;
+  --surface-elevated: #1A1714;
+  --text-primary: #FAF7F2;
+  --text-secondary: #B0A99F;
   --accent: #C49A6C;
-  --accent-strong: #D7B288;
-  --accent-soft: rgba(196, 154, 108, 0.16);
-  --border: rgba(244, 240, 233, 0.11);
-  --border-strong: rgba(244, 240, 233, 0.22);
+  --accent-strong: #DFBA8E;
+  --accent-soft: rgba(196, 154, 108, 0.18);
+  --border: rgba(255, 245, 232, 0.11);
+  --border-strong: rgba(255, 245, 232, 0.22);
 
-  /* In full dark mode, ivory/tan bands transition smoothly to deep editorial dark surfaces */
-  --dark-band: #111110;
-  --dark-card: #1B1A18;
-  --dark-border: rgba(244, 240, 233, 0.11);
-  --ivory-band: #1A1917;
-  --tan-band: #22201D;
-  --ivory-text: #F4F0E9;
-  --ivory-muted: #A6A098;
+  /* True OLED dark surfaces */
+  --dark-band: #080706;
+  --dark-card: #12100E;
+  --dark-border: rgba(255, 245, 232, 0.11);
+  --ivory-band: #11100E;
+  --tan-band: #1A1815;
+  --ivory-text: #FAF7F2;
+  --ivory-muted: #B0A99F;
 
-  --shadow-editorial: 0 28px 70px -24px rgba(0, 0, 0, 0.6);
+  --shadow-editorial: 0 32px 75px -24px rgba(0, 0, 0, 0.85);
   color-scheme: dark;
 }
 
@@ -123,6 +123,83 @@ html.dark {
 
 .animate-modal-in {
   animation: modalFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* OLED Studio Mirror-Glass Surfaces */
+.oled-glass-card {
+  background: linear-gradient(
+    158deg,
+    rgba(28, 25, 22, 0.94) 0%,
+    rgba(13, 12, 11, 0.99) 100%
+  );
+  border-color: rgba(255, 245, 232, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 232, 0.18),
+    inset 0 0 0 1px rgba(196, 154, 108, 0.06),
+    0 24px 58px -22px rgba(0, 0, 0, 0.88);
+}
+
+.ivory-glass-card {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(251, 248, 242, 0.84) 100%
+  );
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 42px -24px rgba(27, 24, 21, 0.16);
+}
+
+html.dark .ivory-glass-card {
+  background: linear-gradient(
+    158deg,
+    rgba(28, 25, 22, 0.94) 0%,
+    rgba(14, 13, 12, 0.98) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 232, 0.15),
+    0 24px 55px -24px rgba(0, 0, 0, 0.85);
+}
+
+.oled-bronze-btn {
+  background: linear-gradient(180deg, #dfc09c 0%, #c89f72 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 240, 0.65),
+    0 10px 28px -10px rgba(210, 174, 133, 0.55);
+}
+
+.oled-bronze-btn:hover {
+  background: linear-gradient(180deg, #e8cca9 0%, #d2aa7c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 245, 0.8),
+    0 14px 34px -8px rgba(210, 174, 133, 0.68);
+}
+
+/* Cursor-reactive OLED mirror sheen overlay */
+[data-oled-card] {
+  position: relative;
+}
+
+[data-oled-card]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(232, 198, 155, 0.14),
+    rgba(196, 154, 108, 0.04) 42%,
+    transparent 72%
+  );
+  transition: opacity 280ms ease;
+}
+
+[data-oled-card][data-spot-active="true"]::after {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
