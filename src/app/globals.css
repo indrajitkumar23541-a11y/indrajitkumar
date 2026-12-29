@@ -72,13 +72,45 @@ html.dark {
   }
 
   body {
-    background-color: var(--bg);
+    background-color: var(--dark-band);
     color: var(--text-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
     transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  /* Custom OLED dark & bronze scrollbar (removes default white browser track) */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(196, 154, 108, 0.45) #0c0b0a;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0c0b0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(196, 154, 108, 0.35);
+    border-radius: 9999px;
+    border: 2px solid #0c0b0a;
+    transition: background-color 200ms ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(210, 174, 133, 0.65);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: #0c0b0a;
   }
 
   a, button {
