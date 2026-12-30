@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, Github } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
+import { ProjectSystemDiagrams } from "./ProjectSystemDiagrams";
 
 interface ProjectCaseStudyViewProps {
   project: ProjectItem;
@@ -202,6 +203,15 @@ export function ProjectCaseStudyView({ project }: ProjectCaseStudyViewProps) {
                   </span>
                 ))}
               </div>
+            </section>
+
+            {/* 05 · System Diagrams (Tabbed SVG Blueprints) */}
+            <section
+              id="diagrams"
+              className="scroll-mt-24 space-y-6 border-t border-white/[0.08] pt-14"
+            >
+              <SectionHeading index="05" title="System Diagrams" />
+              <ProjectSystemDiagrams slug={project.slug} />
             </section>
           </div>
         </div>
