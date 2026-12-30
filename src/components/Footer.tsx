@@ -91,7 +91,7 @@ export function Footer() {
           className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12"
         >
           {/* Left Identity & CTAs */}
-          <div data-stagger-item className="lg:col-span-5">
+          <div data-stagger-item className="lg:col-span-4">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/"
@@ -152,7 +152,7 @@ export function Footer() {
           </div>
 
           {/* Right Multi-Column Links */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-[0.8fr_1fr_1.45fr] lg:col-span-8">
             {/* Column 1: Section Navigation */}
             <div data-stagger-item>
               <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#C49A6C]">
@@ -212,10 +212,10 @@ export function Footer() {
               <div className="mt-4 space-y-2.5 text-sm">
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="flex items-start gap-2 break-all text-[#C9C2B8] transition-colors hover:text-[#D2AE85]"
+                  className="flex items-start gap-2 text-[#C9C2B8] transition-colors hover:text-[#D2AE85]"
                 >
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C49A6C]" />
-                  <span>{SITE_CONFIG.email}</span>
+                  <span className="break-all sm:break-normal md:whitespace-nowrap">{SITE_CONFIG.email}</span>
                 </a>
                 <p className="flex items-center gap-2 text-[#C9C2B8]">
                   <MapPin className="h-4 w-4 shrink-0 text-[#C49A6C]" />
@@ -223,7 +223,7 @@ export function Footer() {
                 </p>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2 lg:flex-nowrap">
                 {socials.map((item) => (
                   <a
                     key={item.label}

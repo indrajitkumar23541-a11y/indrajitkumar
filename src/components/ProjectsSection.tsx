@@ -53,7 +53,7 @@ function ProjectActionBar({ project }: { project: ProjectItem }) {
   const getItemClass = (idx: number) => {
     const isActive = activeIndex === idx;
     const fallbackActive = pillRect === null && isActive ? "bg-[#D2AE85]" : "";
-    return `relative z-10 inline-flex min-h-[32px] shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[10.5px] font-semibold transition-colors duration-200 min-[1360px]:px-2.5 min-[1360px]:text-[11px] ${fallbackActive} ${
+    return `relative z-10 inline-flex min-h-[32px] shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[10.5px] font-semibold transition-colors duration-200 xl:px-2.5 xl:text-[11px] ${fallbackActive} ${
       isActive ? "text-[#141210]" : "text-[#D6CFC5] hover:text-[#141210]"
     }`;
   };
@@ -95,7 +95,7 @@ function ProjectActionBar({ project }: { project: ProjectItem }) {
             className={getItemClass(0)}
           >
             <span>{project.liveLabel || "Live Demo"}</span>
-            <ArrowUpRight className="hidden h-2.5 w-2.5 min-[1160px]:inline" />
+            <ArrowUpRight className="hidden h-2.5 w-2.5 min-[1300px]:inline" />
           </a>
 
           <Link
@@ -117,7 +117,7 @@ function ProjectActionBar({ project }: { project: ProjectItem }) {
             onFocus={() => setActiveIndex(2)}
             className={getItemClass(2)}
           >
-            <Github className="hidden h-2.5 w-2.5 min-[1160px]:inline" />
+            <Github className="hidden h-2.5 w-2.5 min-[1300px]:inline" />
             <span>Source Code</span>
           </a>
         </>
@@ -181,10 +181,10 @@ export function ProjectsSection() {
           </p>
         </div>
 
-        {/* Single-Row 4-Column Project Showcase */}
+        {/* 1-col Phones -> 2x2 Tablets/Small Landscape (540–1199px) -> Single-Row 4-col Laptops & Desktops (1200px+) */}
         <div
           data-stagger-group
-          className="mt-6 grid grid-cols-1 gap-4 min-[540px]:grid-cols-2 lg:mt-7 lg:grid-cols-4 lg:gap-3.5 xl:gap-4"
+          className="mt-6 grid grid-cols-1 gap-4 min-[540px]:grid-cols-2 min-[1200px]:mt-7 min-[1200px]:grid-cols-4 min-[1200px]:gap-3.5 xl:gap-4"
         >
           {PROJECTS.map((project) => (
             <article

@@ -166,7 +166,7 @@ export function ContactSection() {
                 data-oled-card
                 className="ivory-glass-card flex items-center justify-between gap-3 overflow-hidden rounded-xl border border-[var(--border)] px-4 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]/50"
               >
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--ivory-muted)]">
                     Email
                   </p>
@@ -206,13 +206,13 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Social Row */}
-            <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+            {/* Social Row: Balanced 2x2 Pill Grid on Phones, Clean Single Row on Tablet/Desktop */}
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
               <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ivory-glass-card inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
+                className="ivory-glass-card inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C] sm:justify-start"
               >
                 <Github className="h-3.5 w-3.5" />
                 <span>GitHub</span>
@@ -221,7 +221,7 @@ export function ContactSection() {
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ivory-glass-card inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
+                className="ivory-glass-card inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C] sm:justify-start"
               >
                 <Linkedin className="h-3.5 w-3.5" />
                 <span>LinkedIn</span>
@@ -230,7 +230,7 @@ export function ContactSection() {
                 href={leetcodeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ivory-glass-card inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
+                className="ivory-glass-card inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C] sm:justify-start"
               >
                 <span>LeetCode</span>
               </a>
@@ -238,7 +238,7 @@ export function ContactSection() {
                 type="button"
                 onClick={handleCopyDiscord}
                 title={`Discord: ${SITE_CONFIG.discordUsername} (Click to copy)`}
-                className="ivory-glass-card inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]"
+                className="ivory-glass-card inline-flex min-h-[38px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C] sm:justify-start"
               >
                 {discordCopied ? (
                   <>
@@ -257,24 +257,24 @@ export function ContactSection() {
             {/* Compact IndraIntel AI Shortcut Card */}
             <div
               data-oled-card
-              className="oled-glass-card group flex flex-col items-start justify-between gap-3 overflow-hidden rounded-xl border p-4 text-[#FAF7F2] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]/45 sm:flex-row sm:items-center"
+              className="oled-glass-card group flex flex-row items-center justify-between gap-3 overflow-hidden rounded-xl border p-4 text-[#FAF7F2] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C49A6C]/45"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C49A6C]/15 text-[#C49A6C] transition-transform duration-300 group-hover:scale-105">
                   <Bot className="h-4 w-4" />
                 </span>
-                <div>
-                  <p className="font-display text-sm font-medium">
+                <div className="min-w-0">
+                  <p className="font-display truncate text-sm font-medium">
                     IndraIntel AI Copilot
                   </p>
-                  <p className="text-[11px] text-[#A6A098]">
+                  <p className="text-[11px] leading-snug text-[#A6A098]">
                     Ask anything about my projects &amp; skills
                   </p>
                 </div>
               </div>
               <Link
                 href="/chat"
-                className="oled-bronze-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-[#141210] transition-all duration-300"
+                className="oled-bronze-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-[#141210] transition-all duration-300 sm:px-4"
               >
                 <span>Chat</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -290,16 +290,17 @@ export function ContactSection() {
               noValidate
               className="oled-glass-card overflow-hidden rounded-2xl border p-5 text-[#FAF7F2] sm:p-6"
             >
-              <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
-                <div>
+              <div className="mb-6 flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div className="min-w-0">
                   <h3 className="font-display text-xl font-semibold">
                     Send a Direct Message
                   </h3>
-                  <p className="mt-1 text-xs text-[#A6A098]">
-                    Dispatched directly to {SITE_CONFIG.email}
+                  <p className="mt-1 text-xs leading-relaxed text-[#A6A098]">
+                    Dispatched directly to{" "}
+                    <span className="whitespace-nowrap">{SITE_CONFIG.email}</span>
                   </p>
                 </div>
-                <Mail className="h-5 w-5 text-[#C49A6C]" />
+                <Mail className="h-5 w-5 shrink-0 text-[#C49A6C]" />
               </div>
 
               <div className="hidden" aria-hidden="true">

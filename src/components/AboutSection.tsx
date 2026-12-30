@@ -81,7 +81,7 @@ export function AboutSection() {
                 <span>Ask IndraIntel AI</span>
               </Link>
 
-              <div className="flex items-center gap-3 pl-1 text-xs font-medium text-[var(--ivory-muted)]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-[var(--ivory-muted)]">
                 <a
                   href={githubUrl}
                   target="_blank"
@@ -176,14 +176,16 @@ export function AboutSection() {
         {/* Lower Tier: 3 Recruiter Value Pillars */}
         <div
           data-stagger-group
-          className="mt-6 grid grid-cols-1 gap-4 border-t border-[var(--border)] pt-6 md:grid-cols-3 lg:mt-8 lg:gap-5 lg:pt-6"
+          className="mt-6 grid grid-cols-1 gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-5 lg:pt-6"
         >
-          {ABOUT_CONTENT.pillars.map((pillar) => (
+          {ABOUT_CONTENT.pillars.map((pillar, idx) => (
             <div
               key={pillar.index}
               data-stagger-item
               data-oled-card
-              className="ivory-glass-card group overflow-hidden rounded-xl border border-[var(--border)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#C49A6C]/55"
+              className={`ivory-glass-card group overflow-hidden rounded-xl border border-[var(--border)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#C49A6C]/55 ${
+                idx === 2 ? "sm:col-span-2 lg:col-span-1" : ""
+              }`}
             >
               <div className="flex items-center justify-between">
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#C49A6C]/15 text-[#8B643D] transition-transform duration-300 group-hover:scale-110 dark:text-[#C49A6C]">

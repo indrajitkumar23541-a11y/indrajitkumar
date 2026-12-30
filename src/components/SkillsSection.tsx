@@ -43,14 +43,14 @@ export function SkillsSection() {
         </span>
 
         {/* Compact Centered Editorial Header */}
-        <div data-reveal className="relative z-10 mx-auto max-w-2xl text-center">
+        <div data-reveal className="relative z-10 mx-auto max-w-3xl text-center">
           <p className="text-xs font-medium tracking-wider text-[#8B643D] dark:text-[#C49A6C]">
             03 · Technical Expertise
           </p>
           <h2 className="font-display mt-1.5 text-2xl font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--ivory-text)] sm:text-3xl lg:text-[2.25rem]">
             Skills &amp; Technologies
           </h2>
-          <p className="mx-auto mt-2 text-xs leading-relaxed text-[var(--ivory-muted)] sm:text-sm">
+          <p className="mx-auto mt-2 max-w-2xl text-balance text-xs leading-relaxed text-[var(--ivory-muted)] sm:max-w-3xl sm:text-sm">
             Full-stack engineering stack across modern interfaces, scalable backends, cloud infrastructure, and applied AI.
           </p>
         </div>

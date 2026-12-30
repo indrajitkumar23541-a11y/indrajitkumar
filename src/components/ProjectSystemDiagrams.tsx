@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowDown } from "lucide-react";
 
 type DiagramTab = "architecture" | "workflow" | "deployment" | "db";
 
@@ -999,13 +1000,22 @@ export function ProjectSystemDiagrams({ slug }: { slug: string }) {
 
   const spec = projectSet[activeTab];
 
+  // Auto-bucket nodes by their visual group for zero-clip mobile vertical flow
+  const groupedMobile = spec.groups.map((g) => ({
+    label: g.label,
+    nodes: spec.nodes.filter((n) => {
+      const cy = n.y + n.h / 2;
+      return cy >= g.y && cy <= g.y + g.h;
+    }),
+  }));
+
   return (
-    <div className="space-y-5">
-      {/* Minimal Pill Tabs */}
+    <div className="space-y-4">
+      {/* Minimal Responsive Pill Tabs — 2x2 Grid on Phone, Clean Inline Row on Tablet & Desktop */}
       <div
         role="tablist"
         aria-label="System diagram views"
-        className="flex flex-wrap items-center gap-2.5"
+        className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5"
       >
         {TABS.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -1016,7 +1026,7 @@ export function ProjectSystemDiagrams({ slug }: { slug: string }) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
-              className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
+              className={`min-h-[40px] cursor-pointer whitespace-nowrap rounded-full border px-4 py-1.5 text-center text-xs font-medium transition-all duration-200 sm:min-h-[38px] sm:text-sm ${
                 isActive
                   ? "border-[#C49A6C] bg-[#C49A6C]/12 text-[#FAF7F2]"
                   : "border-white/15 bg-transparent text-[#A6A098] hover:border-white/30 hover:text-[#EFEAE2]"
@@ -1028,12 +1038,74 @@ export function ProjectSystemDiagrams({ slug }: { slug: string }) {
         })}
       </div>
 
-      {/* Clean Framed SVG Flowchart Viewport */}
-      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#0D0C0B] p-4 sm:p-7">
+      {/* PHONE & PORTRAIT TABLET NATIVE FLOW (< 768px): Zero Clipping, Zero Tiny SVG Text */}
+      <div
+        role="img"
+        aria-label={`${slug} ${activeTab} responsive diagram`}
+        className="rounded-2xl border border-white/10 bg-[#0D0C0B] p-4 sm:p-5 md:hidden"
+      >
+        <div className="space-y-1.5">
+          {groupedMobile.map((group, gIdx) => {
+            const tabletGrid =
+              group.nodes.length === 1
+                ? "grid-cols-1"
+                : group.nodes.length === 2
+                  ? "grid-cols-1 sm:grid-cols-2"
+                  : group.nodes.length === 3
+                    ? "grid-cols-1 sm:grid-cols-3"
+                    : "grid-cols-1 sm:grid-cols-2";
+
+            return (
+              <div key={group.label}>
+                <div className="relative rounded-xl border border-white/12 bg-[#13110F] px-3 pt-5 pb-3 sm:px-4 sm:pt-6 sm:pb-4">
+                  <span className="absolute -top-2.5 left-3 rounded-full border border-[#D2AE85]/30 bg-[#1C1915] px-2.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-[#DFBE97] sm:left-4 sm:text-[11px]">
+                    {group.label}
+                  </span>
+
+                  <div className={`grid gap-2 sm:gap-2.5 ${tabletGrid}`}>
+                    {group.nodes.map((node) => (
+                      <div
+                        key={node.id}
+                        className={`rounded-lg border px-3 py-2.5 text-center sm:px-3.5 sm:py-3 ${
+                          node.cylinder
+                            ? "border-[#D2AE85]/28 bg-[#1F1C18]"
+                            : "border-white/16 bg-[#1A1815]"
+                        }`}
+                      >
+                        <p className="text-[13px] font-semibold leading-snug text-[#FAF7F2] sm:text-sm">
+                          {node.label}
+                        </p>
+                        {node.sub && (
+                          <p className="mt-0.5 text-[11px] leading-snug text-[#BEB6AC] sm:text-xs">
+                            {node.sub}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {gIdx < groupedMobile.length - 1 && (
+                  <div
+                    aria-hidden="true"
+                    className="flex flex-col items-center py-1"
+                  >
+                    <div className="h-2.5 w-px bg-[#D2AE85]/50 sm:h-3" />
+                    <ArrowDown className="h-3.5 w-3.5 text-[#D2AE85]/80 sm:h-4 sm:w-4" />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* LANDSCAPE TABLET, LAPTOP & DESKTOP SVG BLUEPRINT (>= 768px) */}
+      <div className="hidden rounded-2xl border border-white/10 bg-[#0D0C0B] p-6 md:block lg:p-8">
         <svg
           key={`${slug}-${activeTab}`}
           viewBox={`0 0 ${spec.width} ${spec.height}`}
-          className="mx-auto block h-auto w-full min-w-[320px]"
+          className="mx-auto block h-auto w-full"
           style={{ maxWidth: spec.width }}
           role="img"
           aria-label={`${slug} ${activeTab} diagram`}

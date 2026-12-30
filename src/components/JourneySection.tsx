@@ -5,7 +5,7 @@ export function JourneySection() {
   return (
     <section
       id="education"
-      className="relative flex min-h-[calc(100dvh-4rem)] scroll-mt-16 items-center overflow-hidden bg-[var(--dark-band)] py-8 text-[var(--dark-text)] sm:py-10 lg:py-10"
+      className="relative flex min-h-[calc(100dvh-4rem)] scroll-mt-16 items-center overflow-hidden bg-[var(--dark-band)] py-8 text-[var(--dark-text)] sm:py-12 lg:py-10"
     >
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-8 xl:px-14">
         {/* Subtle oversized background "Education" watermark */}
@@ -123,7 +123,7 @@ export function JourneySection() {
                       className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-[#C49A6C] transition-transform duration-300 group-hover:scale-125 group-hover:shadow-[0_0_12px_rgba(196,154,108,0.8)]"
                     />
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-display text-base font-semibold text-[#F4F0E9]">
+                      <h3 className="font-display break-words text-base font-semibold text-[#F4F0E9]">
                         {cert.title}
                       </h3>
                       <span className="font-mono-tech text-[11px] text-[#C49A6C]">

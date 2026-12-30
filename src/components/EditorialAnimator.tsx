@@ -41,20 +41,20 @@ export function EditorialAnimator({ children }: { children: React.ReactNode }) {
       // Only animate hero entrance when landing directly on top of Home
       if (!initialDeepTarget && window.scrollY < 160) {
         gsap.from("[data-hero-reveal]", {
-          y: 22,
+          y: 18,
           opacity: 0,
-          duration: 0.72,
-          stagger: 0.085,
+          duration: 0.5,
+          stagger: 0.055,
           ease: "power3.out",
           clearProps: "transform,opacity",
         });
 
         gsap.from("[data-hero-portrait]", {
-          y: 18,
-          scale: 0.975,
+          y: 14,
+          scale: 0.98,
           opacity: 0,
-          duration: 0.85,
-          delay: 0.08,
+          duration: 0.6,
+          delay: 0.04,
           ease: "power3.out",
           clearProps: "transform,opacity",
         });
@@ -102,14 +102,14 @@ export function EditorialAnimator({ children }: { children: React.ReactNode }) {
         if (rect.top < thresholdY) return;
 
         gsap.from(el, {
-          y: 22,
+          y: 18,
           opacity: 0,
-          duration: 0.68,
+          duration: 0.45,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: el,
-            start: "top 92%",
+            start: "top 95%",
             once: true,
           },
         });
@@ -128,15 +128,15 @@ export function EditorialAnimator({ children }: { children: React.ReactNode }) {
         if (items.length === 0) return;
 
         gsap.from(items, {
-          y: 20,
+          y: 16,
           opacity: 0,
-          duration: 0.62,
-          stagger: 0.085,
+          duration: 0.42,
+          stagger: 0.045,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: group,
-            start: "top 90%",
+            start: "top 94%",
             once: true,
           },
         });
