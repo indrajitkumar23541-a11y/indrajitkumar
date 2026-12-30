@@ -53,12 +53,13 @@ export function Navbar() {
   }, [menuOpen]);
 
   useEffect(() => {
+    const isCaseStudyRoute = pathname.startsWith("/projects/");
     const isPortfolioPage = getSectionIdFromPath(pathname) !== null;
-    if (!isPortfolioPage) return;
+    if (!isPortfolioPage && !isCaseStudyRoute) return;
 
     // Wait briefly when landing directly on /projects, /about, etc. so mount scroll settles first
     const allowUrlSyncAfter =
-      initialSection !== "hero" ? performance.now() + 180 : 0;
+      initialSection !== "hero" && !isCaseStudyRoute ? performance.now() + 180 : 0;
 
     let rafId = 0;
 
@@ -69,6 +70,14 @@ export function Navbar() {
         document.documentElement.scrollHeight - window.innerHeight
       );
       setScrollProgress(Math.min(1, Math.max(0, scrollY / maxScroll)));
+
+      if (isCaseStudyRoute) {
+        if (activeIdRef.current !== "projects") {
+          activeIdRef.current = "projects";
+          setActiveId("projects");
+        }
+        return;
+      }
 
       if (performance.now() < allowUrlSyncAfter && scrollY < 40) {
         return;
@@ -106,14 +115,6 @@ export function Navbar() {
         setActiveId(nextId);
       }
 
-      if (window.location.pathname.startsWith("/projects/")) {
-        if (activeIdRef.current !== "projects") {
-          activeIdRef.current = "projects";
-          setActiveId("projects");
-        }
-        return;
-      }
-
       const targetPath = getPathForSection(nextId);
       if (window.location.pathname !== targetPath || window.location.hash) {
         window.history.replaceState(null, "", targetPath);
@@ -134,7 +135,10 @@ export function Navbar() {
     };
 
     // Sync progress bar without clobbering deep-link initial URL
-    const initTimer = setTimeout(computeScrollState, initialSection !== "hero" ? 200 : 0);
+    const initTimer = setTimeout(
+      computeScrollState,
+      initialSection !== "hero" && !isCaseStudyRoute ? 200 : 0
+    );
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("portfolio:section-change", onExternalSectionChange);
 
@@ -154,8 +158,9 @@ export function Navbar() {
     id: PortfolioSectionId
   ) => {
     setMenuOpen(false);
+    if (pathname.startsWith("/projects/")) return;
     const isPortfolioPage = getSectionIdFromPath(pathname) !== null;
-    if (!isPortfolioPage) return;
+    if (!isPortfolioPage || !document.getElementById(id)) return;
 
     e.preventDefault();
     const prefersReduced = window.matchMedia(

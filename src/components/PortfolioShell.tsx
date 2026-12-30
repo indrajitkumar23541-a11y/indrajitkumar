@@ -18,26 +18,10 @@ import {
 
 export function PortfolioShell({
   initialSection = "hero",
-  initialProjectSlug,
 }: {
   initialSection?: PortfolioSectionId;
-  initialProjectSlug?: string;
 }) {
   useEffect(() => {
-    // When landing directly on /projects/<slug>, scroll to #projects while keeping /projects/<slug> URL intact
-    if (initialProjectSlug) {
-      const frame = requestAnimationFrame(() => {
-        const el = document.getElementById("projects");
-        if (!el) return;
-        const targetTop = Math.max(
-          0,
-          Math.round(el.getBoundingClientRect().top + window.scrollY - 64)
-        );
-        window.scrollTo({ top: targetTop, behavior: "auto" });
-      });
-      return () => cancelAnimationFrame(frame);
-    }
-
     const hashSlug = window.location.hash.replace(/^#/, "");
     const targetSection: PortfolioSectionId | null =
       initialSection !== "hero"
@@ -62,7 +46,7 @@ export function PortfolioShell({
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [initialSection, initialProjectSlug]);
+  }, [initialSection]);
 
   return (
     <div className="min-h-screen bg-[var(--dark-band)] text-[var(--text-primary)]">
@@ -72,7 +56,7 @@ export function PortfolioShell({
         <main>
           <HeroSection />
           <AboutSection />
-          <ProjectsSection initialProjectSlug={initialProjectSlug} />
+          <ProjectsSection />
           <SkillsSection />
           <JourneySection />
           <ContactSection />

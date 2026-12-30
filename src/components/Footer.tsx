@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   Bot,
@@ -41,6 +42,7 @@ function renderSocialIcon(icon: (typeof FEATURED_SOCIAL_ICONS)[number]) {
 }
 
 export function Footer() {
+  const pathname = usePathname();
   const [discordCopied, setDiscordCopied] = useState(false);
 
   const socials = SOCIAL_LINKS.filter((item) =>
@@ -61,6 +63,9 @@ export function Footer() {
     e: React.MouseEvent<HTMLAnchorElement>,
     sectionId: PortfolioSectionId
   ) => {
+    if (pathname.startsWith("/projects/") || !document.getElementById(sectionId)) {
+      return;
+    }
     e.preventDefault();
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"

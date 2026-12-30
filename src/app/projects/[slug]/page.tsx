@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PortfolioShell } from "@/components/PortfolioShell";
+import { ProjectCaseStudyView } from "@/components/ProjectCaseStudyView";
 import { PROJECTS, getProjectBySlug } from "@/data/portfolio";
 
 export const dynamicParams = false;
@@ -19,10 +19,20 @@ export async function generateMetadata({
   if (!project) return {};
 
   return {
-    title: `${project.name} — Case Study`,
-    description: project.overview,
+    title: `${project.name} — Engineering Case Study`,
+    description: project.caseStudy.lifecycleSummary,
     alternates: {
       canonical: `/projects/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.name} — Engineering Case Study | Indrajit Kumar`,
+      description: project.caseStudy.lifecycleSummary,
+      images: [
+        {
+          url: project.imagePath,
+          alt: `${project.name} preview`,
+        },
+      ],
     },
   };
 }
@@ -38,10 +48,5 @@ export default async function ProjectCaseStudyPage({
     notFound();
   }
 
-  return (
-    <PortfolioShell
-      initialSection="projects"
-      initialProjectSlug={project.slug}
-    />
-  );
+  return <ProjectCaseStudyView project={project} />;
 }

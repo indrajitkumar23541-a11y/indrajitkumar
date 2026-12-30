@@ -4,12 +4,14 @@ interface ProjectArtworkProps {
   imagePath: string;
   name: string;
   inModal?: boolean;
+  priority?: boolean;
 }
 
 export function ProjectArtwork({
   imagePath,
   name,
   inModal = false,
+  priority = false,
 }: ProjectArtworkProps) {
   return (
     <div
@@ -20,9 +22,10 @@ export function ProjectArtwork({
         src={imagePath}
         alt={`${name} — project showcase`}
         fill
+        priority={priority}
         sizes={
           inModal
-            ? "(max-width: 639px) 92vw, 640px"
+            ? "(max-width: 767px) 94vw, (max-width: 1279px) 90vw, 1140px"
             : "(max-width: 539px) 92vw, (max-width: 1023px) 46vw, 320px"
         }
         className="object-cover object-center"
