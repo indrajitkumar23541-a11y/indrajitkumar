@@ -136,7 +136,7 @@ export function AboutSection() {
 
               <div className="relative z-10">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-                  <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#C49A6C]">
+                  <span className="font-sans text-xs font-medium tracking-wide text-[#C49A6C]">
                     Recruiter Snapshot
                   </span>
                   <span className="font-display text-xs font-semibold text-[#A6A098]">
@@ -150,7 +150,7 @@ export function AboutSection() {
                       key={row.label}
                       className="flex flex-col gap-0.5 border-b border-white/[0.06] pb-2.5 last:border-b-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                     >
-                      <dt className="font-mono-tech shrink-0 text-[11px] uppercase tracking-wider text-[#8E8880]">
+                      <dt className="font-sans shrink-0 text-[11.5px] font-medium text-[#9A938A]">
                         {row.label}
                       </dt>
                       <dd className="text-xs font-medium text-[#EFEAE2] sm:text-right">
